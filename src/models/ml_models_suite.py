@@ -360,7 +360,7 @@ def main() -> None:
 
     output = {
         'metadata': {
-            'source_file':         str(INPUT_PATH),
+            'source_file':         INPUT_PATH.name,
             'target_variable':     TARGET_COL,
             'target_description':  'Rx_Lift_Pct: campaign effect, bounded -3% to +18%',
             'n_samples':           int(len(X_train) + len(X_val) + len(X_test)),

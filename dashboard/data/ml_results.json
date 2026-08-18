@@ -1,4 +1,210 @@
 {
+  "benchmarks": [
+    {
+      "feature_importance": {
+        "global_importance_ranked": [
+          {
+            "feature": "Monthly_Call_Frequency_raw",
+            "importance_pct": 55.4353
+          },
+          {
+            "feature": "Sample_Velocity_raw",
+            "importance_pct": 34.2619
+          },
+          {
+            "feature": "HCP_Tier",
+            "importance_pct": 4.8793
+          },
+          {
+            "feature": "Compliance_Pct_raw",
+            "importance_pct": 3.1781
+          },
+          {
+            "feature": "Log_Baseline_Fills_raw",
+            "importance_pct": 2.2454
+          }
+        ],
+        "shap_importance_ranked": [
+          {
+            "feature": "Monthly_Call_Frequency_raw",
+            "shap_importance_pct": 51.7811
+          },
+          {
+            "feature": "Sample_Velocity_raw",
+            "shap_importance_pct": 39.0548
+          },
+          {
+            "feature": "HCP_Tier",
+            "shap_importance_pct": 3.4927
+          },
+          {
+            "feature": "Compliance_Pct_raw",
+            "shap_importance_pct": 3.2497
+          },
+          {
+            "feature": "Log_Baseline_Fills_raw",
+            "shap_importance_pct": 2.4217
+          }
+        ]
+      },
+      "model_family": "Linear",
+      "model_key": "OLS_LinearRegression",
+      "model_label": "OLS Linear Regression"
+    },
+    {
+      "feature_importance": {
+        "global_importance_ranked": [
+          {
+            "feature": "Monthly_Call_Frequency_raw",
+            "importance_pct": 55.5643
+          },
+          {
+            "feature": "Sample_Velocity_raw",
+            "importance_pct": 34.4937
+          },
+          {
+            "feature": "HCP_Tier",
+            "importance_pct": 4.6249
+          },
+          {
+            "feature": "Compliance_Pct_raw",
+            "importance_pct": 3.0535
+          },
+          {
+            "feature": "Log_Baseline_Fills_raw",
+            "importance_pct": 2.2636
+          }
+        ],
+        "shap_importance_ranked": [
+          {
+            "feature": "Monthly_Call_Frequency_raw",
+            "shap_importance_pct": 51.8525
+          },
+          {
+            "feature": "Sample_Velocity_raw",
+            "shap_importance_pct": 39.2817
+          },
+          {
+            "feature": "HCP_Tier",
+            "shap_importance_pct": 3.3074
+          },
+          {
+            "feature": "Compliance_Pct_raw",
+            "shap_importance_pct": 3.1193
+          },
+          {
+            "feature": "Log_Baseline_Fills_raw",
+            "shap_importance_pct": 2.4391
+          }
+        ]
+      },
+      "model_family": "Linear",
+      "model_key": "Ridge_Regression",
+      "model_label": "Ridge Regression (L2, a=1.0)"
+    },
+    {
+      "feature_importance": {
+        "global_importance_ranked": [
+          {
+            "feature": "Sample_Velocity_raw",
+            "importance_pct": 43.9597
+          },
+          {
+            "feature": "Monthly_Call_Frequency_raw",
+            "importance_pct": 39.9631
+          },
+          {
+            "feature": "Log_Baseline_Fills_raw",
+            "importance_pct": 12.1918
+          },
+          {
+            "feature": "Compliance_Pct_raw",
+            "importance_pct": 2.935
+          },
+          {
+            "feature": "HCP_Tier",
+            "importance_pct": 0.9505
+          }
+        ],
+        "shap_importance_ranked": [
+          {
+            "feature": "Sample_Velocity_raw",
+            "shap_importance_pct": 46.4591
+          },
+          {
+            "feature": "Monthly_Call_Frequency_raw",
+            "shap_importance_pct": 44.4658
+          },
+          {
+            "feature": "Log_Baseline_Fills_raw",
+            "shap_importance_pct": 5.6712
+          },
+          {
+            "feature": "Compliance_Pct_raw",
+            "shap_importance_pct": 2.7562
+          },
+          {
+            "feature": "HCP_Tier",
+            "shap_importance_pct": 0.6477
+          }
+        ]
+      },
+      "model_family": "Ensemble",
+      "model_key": "RandomForest",
+      "model_label": "Random Forest Regressor"
+    },
+    {
+      "feature_importance": {
+        "global_importance_ranked": [
+          {
+            "feature": "Monthly_Call_Frequency_raw",
+            "importance_pct": 46.6148
+          },
+          {
+            "feature": "Sample_Velocity_raw",
+            "importance_pct": 34.2688
+          },
+          {
+            "feature": "HCP_Tier",
+            "importance_pct": 7.8459
+          },
+          {
+            "feature": "Log_Baseline_Fills_raw",
+            "importance_pct": 6.5064
+          },
+          {
+            "feature": "Compliance_Pct_raw",
+            "importance_pct": 4.7641
+          }
+        ],
+        "shap_importance_ranked": [
+          {
+            "feature": "Sample_Velocity_raw",
+            "shap_importance_pct": 38.4359
+          },
+          {
+            "feature": "Monthly_Call_Frequency_raw",
+            "shap_importance_pct": 37.4192
+          },
+          {
+            "feature": "Log_Baseline_Fills_raw",
+            "shap_importance_pct": 16.065
+          },
+          {
+            "feature": "Compliance_Pct_raw",
+            "shap_importance_pct": 6.9611
+          },
+          {
+            "feature": "HCP_Tier",
+            "shap_importance_pct": 1.1188
+          }
+        ]
+      },
+      "model_family": "Gradient Boosting",
+      "model_key": "XGBoost",
+      "model_label": "XGBoost Regressor"
+    }
+  ],
   "best_model_summary": {
     "bootstrap_ci": "[0.4443, 0.6691]",
     "model_label": "Random Forest Regressor",
@@ -7,7 +213,7 @@
     "test_r2": 0.5726,
     "test_rmse": 1.0055
   },
-  "data_version": "50d04f9bb2d2c294",
+  "data_version": "cfd814ea16c57ca3",
   "generated_at": "2026-08-17T00:00:00Z",
   "tournament_table": [
     {
@@ -50,17 +256,17 @@
       "test_rmse": 1.0671
     },
     {
-      "cv_mean_r2": 0.4712,
-      "cv_std_r2": 0.0623,
-      "in_sample_train_r2": 0.9521,
+      "cv_mean_r2": 0.4762,
+      "cv_std_r2": 0.0681,
+      "in_sample_train_r2": 0.9527,
       "model_family": "Gradient Boosting",
       "model_label": "XGBoost Regressor",
-      "overfitting_gap": 0.4938,
+      "overfitting_gap": 0.5026,
       "overfitting_status": "Severe overfit",
       "rank": 4,
-      "test_mae": 0.9141,
-      "test_r2": 0.4583,
-      "test_rmse": 1.132
+      "test_mae": 0.8952,
+      "test_r2": 0.4501,
+      "test_rmse": 1.1405
     }
   ]
 }

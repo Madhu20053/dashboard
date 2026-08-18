@@ -150,11 +150,52 @@ export function renderRepTab() {
   const territoryFilter = document.getElementById('filter-territory')?.value;
   const repFilter = document.getElementById('filter-rep')?.value;
 
-  let scorecards = State.reps;
+  const subtitle = document.getElementById('rep-scorecard-subtitle');
+  if (subtitle && State.medianLift) {
+    subtitle.textContent = `Individual rep compliance rates (green if ≥ 80%), lift metrics (green if ≥ median lift of the cohort, currently ${State.medianLift.toFixed(3)}%), dominant quadrants, and coaching priorities`;
+  }
+
+  let scorecards = [...State.reps];
   if (territoryFilter) scorecards = scorecards.filter((r) => r.territory_id === territoryFilter);
   if (repFilter) scorecards = scorecards.filter((r) => r.rep_id === repFilter);
   if (State.quadrantFilter)
     scorecards = scorecards.filter((r) => normQuadrant(r.quadrant) === normQuadrant(State.quadrantFilter));
+
+  const sortFieldMap = {
+    'sales_rep': 'sales_rep_name',
+    'territory': 'territory_id',
+    'prescriber_count': 'prescriber_count',
+    'total_target_calls': 'total_target_calls',
+    'total_actual_calls': 'total_actual_calls',
+    'mean_compliance_pct': 'compliance_pct',
+    'mean_rx_lift_pct': 'rx_lift_pct'
+  };
+
+  if (State.repSortKey && sortFieldMap[State.repSortKey]) {
+    const field = sortFieldMap[State.repSortKey];
+    const isAsc = State.repSortDir === 'asc';
+    scorecards.sort((a, b) => {
+      let valA = a[field];
+      let valB = b[field];
+
+      if (typeof valA === 'string') {
+        return isAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+      } else {
+        valA = valA ?? 0;
+        valB = valB ?? 0;
+        return isAsc ? valA - valB : valB - valA;
+      }
+    });
+  }
+
+  // Update indicators
+  const headers = document.querySelectorAll('#rep-table thead th[data-sort]');
+  headers.forEach((th) => {
+    th.innerHTML = th.innerHTML.replace(/ (▲|▼)/g, '');
+    if (th.dataset.sort === State.repSortKey) {
+      th.innerHTML += State.repSortDir === 'asc' ? ' ▲' : ' ▼';
+    }
+  });
 
   const total = scorecards.length;
   const pages = Math.ceil(total / State.repPageSize) || 1;
@@ -564,4 +605,121 @@ export function bindExports() {
 
 export function bindTabs() {
   // Navigation converted to continuous scrollable single-page layout
+}
+
+export function renderMlLabTab() {
+  if (!State.ml) return;
+
+  // 1. Populate Best Model Banner
+  const bestModel = State.ml.best_model_summary || {};
+  const bestTitleEl = document.getElementById('ml-best-title');
+  const bestMetricsEl = document.getElementById('ml-best-metrics');
+  if (bestTitleEl) {
+    bestTitleEl.textContent = `Best Model: ${bestModel.model_label || 'Random Forest Regressor'}`;
+  }
+  if (bestMetricsEl) {
+    bestMetricsEl.textContent = `Test R²: ${bestModel.test_r2?.toFixed(4) ?? '0.5726'} • Test MAE: ${bestModel.test_mae?.toFixed(4) ?? '0.8071'} • Test RMSE: ${bestModel.test_rmse?.toFixed(4) ?? '1.0055'} • 95% CI: ${bestModel.bootstrap_ci ?? '[0.4443, 0.6691]'}`;
+  }
+
+  // 2. Render Tournament Leaderboard Table
+  const tbody = document.getElementById('ml-tournament-tbody');
+  if (tbody) {
+    const tournament = State.ml.tournament_table || [];
+    tbody.innerHTML = tournament
+      .map((m) => {
+        const gapColor = m.overfitting_gap > 0.15 ? 'var(--red)' : 'var(--green)';
+        const statusBadge = m.overfitting_status.includes('Severe') 
+          ? 'badge-red' 
+          : m.overfitting_status.includes('Moderate') 
+            ? 'badge-amber' 
+            : 'badge-green';
+
+        return `
+        <tr>
+          <td><strong>#${m.rank}</strong></td>
+          <td><strong>${m.model_label}</strong></td>
+          <td><span class="kpi-badge badge-cyan">${m.model_family}</span></td>
+          <td class="text-right font-mono">${m.in_sample_train_r2.toFixed(4)}</td>
+          <td class="text-right font-mono">${m.cv_mean_r2.toFixed(4)} ± ${m.cv_std_r2.toFixed(4)}</td>
+          <td class="text-right font-mono" style="font-weight:700;color:var(--primary)">${m.test_r2.toFixed(4)}</td>
+          <td class="text-right font-mono">${m.test_mae.toFixed(4)}</td>
+          <td class="text-right font-mono">${m.test_rmse.toFixed(4)}</td>
+          <td class="text-right font-mono" style="color:${gapColor};font-weight:600">${m.overfitting_gap >= 0 ? '+' : ''}${m.overfitting_gap.toFixed(4)}</td>
+          <td><span class="kpi-badge ${statusBadge}">${m.overfitting_status}</span></td>
+        </tr>`;
+      })
+      .join('');
+  }
+
+  // 3. Render Model Selector Chips
+  const chipsContainer = document.getElementById('ml-model-chips');
+  if (chipsContainer) {
+    const benchmarks = State.ml.benchmarks || [];
+    if (!State.activeModelKey && benchmarks.length > 0) {
+      State.activeModelKey = benchmarks[0].model_key;
+    }
+
+    chipsContainer.innerHTML = benchmarks
+      .map((b) => {
+        const isActive = State.activeModelKey === b.model_key;
+        return `<button class="model-chip${isActive ? ' active' : ''}" data-key="${b.model_key}">${b.model_label}</button>`;
+      })
+      .join('');
+
+    chipsContainer.querySelectorAll('.model-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        State.activeModelKey = chip.dataset.key;
+        renderMlLabTab();
+        import('./charts.js').then((m) => m.renderMlAttributionChart());
+      });
+    });
+  }
+
+  // 4. Bind Toggle Buttons (Global vs SHAP)
+  const featBtn = document.getElementById('toggle-feat-imp');
+  const shapBtn = document.getElementById('toggle-shap');
+
+  if (featBtn && shapBtn) {
+    // Remove existing event listeners to avoid duplicates
+    featBtn.replaceWith(featBtn.cloneNode(true));
+    shapBtn.replaceWith(shapBtn.cloneNode(true));
+
+    const newFeatBtn = document.getElementById('toggle-feat-imp');
+    const newShapBtn = document.getElementById('toggle-shap');
+
+    newFeatBtn.className = `toggle-btn${!State.showShap ? ' active' : ''}`;
+    newShapBtn.className = `toggle-btn${State.showShap ? ' active' : ''}`;
+
+    newFeatBtn.addEventListener('click', () => {
+      State.showShap = false;
+      newFeatBtn.classList.add('active');
+      newShapBtn.classList.remove('active');
+      import('./charts.js').then((m) => m.renderMlAttributionChart());
+    });
+
+    newShapBtn.addEventListener('click', () => {
+      State.showShap = true;
+      newShapBtn.classList.add('active');
+      newFeatBtn.classList.remove('active');
+      import('./charts.js').then((m) => m.renderMlAttributionChart());
+    });
+  }
+}
+
+export function bindRepTableSort() {
+  const headers = document.querySelectorAll('#rep-table thead th[data-sort]');
+  headers.forEach((th) => {
+    th.style.cursor = 'pointer';
+    th.style.userSelect = 'none';
+    th.addEventListener('click', () => {
+      const sortKey = th.dataset.sort;
+      if (State.repSortKey === sortKey) {
+        State.repSortDir = State.repSortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        State.repSortKey = sortKey;
+        State.repSortDir = 'desc'; // Default to desc for compliance/lift
+      }
+      renderRepTab();
+    });
+  });
 }

@@ -4,7 +4,7 @@
  */
 
 import { State, loadAllData } from './data-loader.js';
-import { renderScatter } from './charts.js';
+import { renderScatter, renderMlAttributionChart } from './charts.js';
 import {
   renderKPIs,
   renderProgramDrivers,
@@ -15,9 +15,12 @@ import {
   openRepModal,
   bindTabs,
   bindExports,
+  renderMlLabTab,
+  bindRepTableSort,
 } from './tables.js';
 import { populateFilters, renderPerformanceMatrix, bindFilters, initScrollspy } from './filters.js';
 import { bindModals, renderPipelineInspector, openModal, closeModal } from './modals.js';
+import { initSandbox } from './sandbox.js';
 
 // Expose modal functions on window for inline HTML onclick attributes
 window.openRepModal = openRepModal;
@@ -116,12 +119,16 @@ async function init() {
     renderRepTab();
     renderManagerTab();
     renderPrescribersTab();
+    renderMlLabTab();
+    renderMlAttributionChart();
     updateHealthText();
 
     bindTabs();
     bindModals();
     bindFilters();
     bindExports();
+    bindRepTableSort();
+    initSandbox();
     initScrollspy();
   } catch (err) {
     console.error('Dashboard initialisation error:', err);

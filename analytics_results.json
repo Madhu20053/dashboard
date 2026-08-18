@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "source_file": "C:\\Users\\navee\\Desktop\\CTS.PROJ-main\\pharma-analytics-platform\\processed_data.parquet",
+    "source_file": "processed_data.parquet",
     "total_hcp_records": 733,
     "total_sales_reps": 12,
     "total_territories": 6,
-    "execution_time_sec": 0.266645
+    "execution_time_sec": 0.175957
   },
   "kpis": {
     "n_hcps": 733,

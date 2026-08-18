@@ -199,6 +199,10 @@
             <span class="nav-icon">📋</span>
             <span class="nav-label">Coaching Queue</span>
           </a>
+          <a href="#ml-lab" class="nav-item">
+            <span class="nav-icon">🤖</span>
+            <span class="nav-label">ML Model Lab</span>
+          </a>
         </nav>
 
         <div class="sidebar-user">
@@ -318,8 +322,8 @@
           <div class="table-toolbar">
             <div>
               <h2 class="section-title">👤 Sales Rep Performance Scorecard</h2>
-              <p class="section-subtitle">
-                Individual rep compliance rates, lift metrics, dominant quadrants, and coaching priorities
+              <p class="section-subtitle" id="rep-scorecard-subtitle">
+                Individual rep compliance rates (green if ≥ 80%), lift metrics (green if ≥ median lift of the cohort), dominant quadrants, and coaching priorities
               </p>
             </div>
             <div style="display: flex; gap: 0.75rem; align-items: center">
@@ -403,6 +407,43 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <!-- WHAT-IF DETAILED OPTIMIZATION SANDBOX -->
+          <div class="sandbox-card" style="margin-top: 2rem;">
+            <div class="sandbox-title">⚡ What-If Detailing Optimization Sandbox</div>
+            <div class="sandbox-grid">
+              <div>
+                <div class="slider-group">
+                  <label class="slider-label" for="sandbox-calls-slider">
+                    <span>Target Calls Multiplier:</span>
+                    <span class="slider-value" id="sandbox-calls-val">1.0x</span>
+                  </label>
+                  <input type="range" id="sandbox-calls-slider" min="0.5" max="2.0" step="0.1" value="1.0" aria-label="Target calls multiplier range" />
+                </div>
+                <div class="slider-group">
+                  <label class="slider-label" for="sandbox-quality-slider">
+                    <span>Rep Quality Score:</span>
+                    <span class="slider-value" id="sandbox-quality-val">0.70</span>
+                  </label>
+                  <input type="range" id="sandbox-quality-slider" min="0.1" max="1.0" step="0.05" value="0.70" aria-label="Rep quality score range" />
+                </div>
+              </div>
+              <div class="sandbox-output">
+                <div>
+                  <div class="sandbox-metric-value" id="sandbox-proj-comp">69.7%</div>
+                  <div class="sandbox-metric-label">Projected Compliance</div>
+                </div>
+                <div>
+                  <div class="sandbox-metric-value" id="sandbox-proj-lift" style="color:var(--primary)">4.00%</div>
+                  <div class="sandbox-metric-label">Projected Rx Lift</div>
+                </div>
+                <div>
+                  <div class="sandbox-metric-value" id="sandbox-proj-growth" style="color:var(--green)">+0.0%</div>
+                  <div class="sandbox-metric-label">vs. Baseline Lift</div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- DYNAMIC TERRITORY ROLLUP SUMMARY -->
@@ -552,6 +593,79 @@
           </div>
           <div class="task-list" id="task-list-container" style="margin-top: 1rem">
             <div style="text-align: center; color: var(--text-muted); padding: 1rem">Loading coaching tasks…</div>
+          </div>
+        </section>
+
+        <!-- 7. ML MODEL LAB -->
+        <section id="ml-lab" class="card" aria-label="Statistical &amp; ML Model Lab">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
+            <div>
+              <h2 class="section-title">🤖 Statistical &amp; ML Model Lab</h2>
+              <p class="section-subtitle">
+                Model tournament comparison leaderboard and feature/SHAP driver attribution explanations.
+              </p>
+            </div>
+          </div>
+
+          <!-- BEST MODEL BANNER -->
+          <div class="best-model-banner" style="margin-top: 1rem;">
+            <div style="font-size: 1.5rem;">🏆</div>
+            <div>
+              <div style="font-weight: 800; font-size: 0.95rem; color: var(--violet-text)" id="ml-best-title">
+                Best Model: Random Forest Regressor
+              </div>
+              <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.2rem" id="ml-best-metrics">
+                Test R²: 0.5726 • Test MAE: 0.8071 • Test RMSE: 1.0055
+              </div>
+            </div>
+          </div>
+
+          <!-- TOURNAMENT LEADERBOARD TABLE -->
+          <div style="overflow-x: auto; margin-top: 1rem;">
+            <table class="data-table" aria-label="ML Tournament Leaderboard">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Model Label</th>
+                  <th>Family</th>
+                  <th class="text-right">Train R²</th>
+                  <th class="text-right">CV Mean R²</th>
+                  <th class="text-right">Test R²</th>
+                  <th class="text-right">Test MAE</th>
+                  <th class="text-right">Test RMSE</th>
+                  <th class="text-right">Overfit Gap</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ml-tournament-tbody">
+                <tr>
+                  <td colspan="10" style="text-align: center; padding: 1.5rem; color: var(--text-muted)">
+                    Loading tournament leaderboard…
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- FEATURE ATTRIBUTION BAR CHARTS -->
+          <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <h3 class="panel-title">Model Explainability &amp; Driver Attribution</h3>
+                <p class="panel-subtitle">Feature Importance vs. SHAP values</p>
+              </div>
+              <div class="importance-toggle">
+                <button class="toggle-btn active" id="toggle-feat-imp">Global Importance</button>
+                <button class="toggle-btn" id="toggle-shap">SHAP Values</button>
+              </div>
+            </div>
+
+            <!-- Model Chips Selector -->
+            <div class="model-selector" id="ml-model-chips"></div>
+
+            <div class="chart-canvas-wrapper" style="height: 250px; margin-top: 1rem;">
+              <canvas id="ml-attribution-chart" role="img" aria-label="Feature attribution driver chart"></canvas>
+            </div>
           </div>
         </section>
 

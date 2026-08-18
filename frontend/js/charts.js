@@ -164,3 +164,81 @@ export function renderScatter() {
     pill.textContent = `Rx_Lift_Pct = ${slope.toFixed(4)} × Compliance% + ${intercept.toFixed(4)}`;
   }
 }
+
+export function renderMlAttributionChart() {
+  const canvas = document.getElementById('ml-attribution-chart');
+  if (!canvas) return;
+
+  const activeKey = State.activeModelKey;
+  const benchmark = (State.ml?.benchmarks || []).find((b) => b.model_key === activeKey) || State.ml?.benchmarks?.[0];
+  if (!benchmark) return;
+
+  // Retrieve global importance or SHAP based on state
+  const fi = benchmark.feature_importance || {};
+  const showShap = State.showShap;
+  const dataList = showShap 
+    ? fi.shap_importance_ranked || [] 
+    : fi.global_importance_ranked || [];
+
+  const labels = dataList.map((item) => item.feature.replace('_raw', '').replace('_', ' '));
+  const values = dataList.map((item) => showShap ? item.shap_importance_pct : item.importance_pct);
+
+  const ctx = canvas.getContext('2d');
+  if (State.importanceChart) {
+    State.importanceChart.destroy();
+  }
+
+  // Generate nice horizontal bar chart
+  State.importanceChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: showShap ? 'SHAP Importance %' : 'Global Feature Importance %',
+          data: values,
+          backgroundColor: showShap ? 'rgba(139, 92, 246, 0.75)' : 'rgba(6, 182, 212, 0.75)',
+          borderColor: showShap ? 'var(--violet)' : 'var(--cyan)',
+          borderWidth: 1,
+          borderRadius: 4,
+          barThickness: 16
+        }
+      ]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `Contribution: ${ctx.raw.toFixed(2)}%`
+          },
+          backgroundColor: 'rgba(15,23,42,0.96)',
+          borderColor: 'var(--border)',
+          borderWidth: 1,
+          padding: 8
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: 'Attribution Contribution %',
+            color: 'var(--text-muted)',
+            font: { size: 10 }
+          },
+          grid: { color: 'rgba(226,232,240,0.6)' },
+          ticks: { color: 'var(--text-muted)' },
+          min: 0,
+          max: 100
+        },
+        y: {
+          grid: { display: false },
+          ticks: { color: 'var(--text-muted)', font: { size: 10 } }
+        }
+      }
+    }
+  });
+}

@@ -7,7 +7,9 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build-data": "py -3.12 src/pipeline/generate_dataset.py && py -3.12 src/pipeline/data_preprocessing.py && py -3.12 src/analytics/analytics_engine.py && py -3.12 src/models/ml_models_suite.py && py -3.12 src/export/build_dashboard_data.py",
+    "test:backend": "py -3.12 -m pytest tests/test_export.py -v",
+    "test:e2e": "npx playwright test"
   },
   "keywords": [],
   "author": "",

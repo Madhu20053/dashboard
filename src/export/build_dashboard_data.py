@@ -179,6 +179,8 @@ def build_ml_results_data(ml_data: Dict[str, Any]) -> Dict[str, Any]:
 
     sorted_tournament = sorted(tournament, key=lambda x: int(x.get('rank', 99)))
 
+    benchmarks: List[Dict[str, Any]] = ml_data.get('benchmarks', [])
+
     return {
         'best_model_summary': {
             'model_label': str(best.get('model_label', 'Random Forest Regressor')),
@@ -204,6 +206,30 @@ def build_ml_results_data(ml_data: Dict[str, Any]) -> Dict[str, Any]:
             }
             for i, m in enumerate(sorted_tournament)
         ],
+        'benchmarks': [
+            {
+                'model_label': str(b.get('model_label', '')),
+                'model_key': str(b.get('model_key', '')),
+                'model_family': str(b.get('model_family', '')),
+                'feature_importance': {
+                    'global_importance_ranked': [
+                        {
+                            'feature': str(item.get('feature', '')),
+                            'importance_pct': round(float(item.get('importance_pct', 0.0)), 4)
+                        }
+                        for item in b.get('feature_importance', {}).get('global_importance_ranked', [])
+                    ],
+                    'shap_importance_ranked': [
+                        {
+                            'feature': str(item.get('feature', '')),
+                            'shap_importance_pct': round(float(item.get('shap_importance_pct', 0.0)), 4)
+                        }
+                        for item in b.get('feature_importance', {}).get('shap_importance_ranked', [])
+                    ]
+                }
+            }
+            for b in benchmarks
+        ]
     }
 
 
@@ -297,6 +323,9 @@ def build_scatter_points_data(processed_df: pd.DataFrame, median_lift: float) ->
             'compliance_pct': round(comp, 4),
             'rx_lift_pct': round(lift, 4),
             'quadrant': q,
+            'target_calls': int(row.get('Target_Calls', row.get('target_calls', 0))),
+            'actual_calls': int(row.get('Actual_Calls', row.get('actual_calls', 0))),
+            'samples_dropped': int(row.get('Samples_Dropped', row.get('samples_dropped', 0))),
         })
 
     return points

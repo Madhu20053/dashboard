@@ -40,7 +40,7 @@ test.describe('Pharma Analytics Dashboard E2E Contract & Scalability Test Suite'
 
   test('3. Pagination works correctly at real data scale', async ({ page }) => {
     await page.goto('/frontend/index.html');
-    await page.waitForSelector('#reps');
+    await page.waitForSelector('#loading-overlay', { state: 'hidden' });
 
     // Change page size to 10 on Rep Scorecard
     await page.selectOption('#rep-page-size', '10');
@@ -167,5 +167,63 @@ test.describe('Pharma Analytics Dashboard E2E Contract & Scalability Test Suite'
     await expect(page.locator('#rep-modal')).toHaveClass(/open/);
     await page.click('#rep-modal-close');
     await expect(page.locator('#rep-modal')).not.toHaveClass(/open/);
+  });
+
+  test('9. What-if sandbox sliders produce changed projection output', async ({ page }) => {
+    await page.goto('/frontend/index.html');
+    await page.waitForSelector('#loading-overlay', { state: 'hidden' });
+    await page.waitForSelector('#sandbox-calls-slider');
+
+    const initialCompText = await page.locator('#sandbox-proj-comp').textContent();
+    const initialLiftText = await page.locator('#sandbox-proj-lift').textContent();
+
+    // Adjust target calls multiplier range slider
+    await page.fill('#sandbox-calls-slider', '1.5');
+    await page.locator('#sandbox-calls-slider').dispatchEvent('input');
+    await page.waitForTimeout(200);
+
+    const changedCompText = await page.locator('#sandbox-proj-comp').textContent();
+    const changedLiftText = await page.locator('#sandbox-proj-lift').textContent();
+
+    expect(changedCompText).not.toBe(initialCompText);
+    expect(changedLiftText).not.toBe(initialLiftText);
+  });
+
+  test('10. ML Model Lab tournament table and interactive model selector chips update chart', async ({ page }) => {
+    await page.goto('/frontend/index.html');
+    await page.waitForSelector('#ml-tournament-tbody tr');
+
+    // Verify tournament rows populated
+    const rows = page.locator('#ml-tournament-tbody tr');
+    await expect(rows).toHaveCount(4);
+
+    // Verify model chips are rendered
+    const chips = page.locator('#ml-model-chips .model-chip');
+    await expect(chips).toHaveCount(4);
+
+    // Select second model chip
+    const secondChip = chips.nth(1);
+    await secondChip.click();
+    await expect(secondChip).toHaveClass(/active/);
+  });
+
+  test('11. Click column headers on Sales Rep table to sort asc/desc', async ({ page }) => {
+    await page.goto('/frontend/index.html');
+    await page.waitForSelector('#loading-overlay', { state: 'hidden' });
+    await page.waitForSelector('#rep-tbody tr');
+
+    const compHeader = page.locator('#rep-table thead th[data-sort="mean_compliance_pct"]');
+    
+    // Sort descending (first click)
+    await compHeader.click();
+    await page.waitForTimeout(200);
+    const textFirstClick = await compHeader.textContent();
+    expect(textFirstClick).toContain('▼');
+
+    // Sort ascending (second click)
+    await compHeader.click();
+    await page.waitForTimeout(200);
+    const textSecondClick = await compHeader.textContent();
+    expect(textSecondClick).toContain('▲');
   });
 });

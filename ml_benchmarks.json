@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "source_file": "C:\\Users\\navee\\Desktop\\CTS.PROJ-main\\pharma-analytics-platform\\processed_data.parquet",
+    "source_file": "processed_data.parquet",
     "target_variable": "Rx_Lift_Pct",
     "target_description": "Rx_Lift_Pct: campaign effect, bounded -3% to +18%",
     "n_samples": 733,
@@ -26,7 +26,7 @@
       "Post_Campaign_Fills",
       "Rx_Lift_Pct"
     ],
-    "total_wall_time_sec": 14.0887
+    "total_wall_time_sec": 10.5922
   },
   "benchmarks": [
     {
@@ -131,7 +131,7 @@
           }
         ]
       },
-      "fit_time_sec": 3.6021
+      "fit_time_sec": 2.8322
     },
     {
       "model_label": "Ridge Regression (L2, a=1.0)",
@@ -235,7 +235,7 @@
           }
         ]
       },
-      "fit_time_sec": 2.8923
+      "fit_time_sec": 2.2178
     },
     {
       "model_label": "Random Forest Regressor",
@@ -339,111 +339,111 @@
           }
         ]
       },
-      "fit_time_sec": 4.389
+      "fit_time_sec": 3.0779
     },
     {
       "model_label": "XGBoost Regressor",
       "model_key": "XGBoost",
       "model_family": "Gradient Boosting",
-      "in_sample_train_r2": 0.952075,
+      "in_sample_train_r2": 0.952676,
       "intra_train_cv": {
         "folds": 5,
-        "mean_r2": 0.471189,
-        "std_r2": 0.062308,
+        "mean_r2": 0.476184,
+        "std_r2": 0.06809,
         "fold_scores": [
-          0.535095,
-          0.432574,
-          0.36773,
-          0.516489,
-          0.504059
+          0.53356,
+          0.459115,
+          0.350554,
+          0.528197,
+          0.509495
         ]
       },
-      "validation_r2": 0.533029,
-      "test_r2": 0.458253,
-      "test_mae": 0.914111,
-      "test_rmse": 1.132039,
+      "validation_r2": 0.533941,
+      "test_r2": 0.450113,
+      "test_mae": 0.895208,
+      "test_rmse": 1.140512,
       "bootstrap_95pct_ci_test_r2": {
-        "lower_bound": 0.287346,
-        "upper_bound": 0.582515,
+        "lower_bound": 0.282875,
+        "upper_bound": 0.580291,
         "n_iterations": 1000
       },
       "overfitting": {
-        "gap": 0.493822,
+        "gap": 0.502563,
         "assessment": "Severe overfit"
       },
       "feature_importance": {
         "global_importance_method": "permutation",
         "global_importance_pct": {
-          "Compliance_Pct_raw": 4.5875,
-          "Monthly_Call_Frequency_raw": 47.9241,
-          "Sample_Velocity_raw": 32.5092,
-          "Log_Baseline_Fills_raw": 6.3921,
-          "HCP_Tier": 8.5872
+          "Compliance_Pct_raw": 4.7641,
+          "Monthly_Call_Frequency_raw": 46.6148,
+          "Sample_Velocity_raw": 34.2688,
+          "Log_Baseline_Fills_raw": 6.5064,
+          "HCP_Tier": 7.8459
         },
         "global_importance_ranked": [
           {
             "rank": 1,
             "feature": "Monthly_Call_Frequency_raw",
-            "importance_pct": 47.9241
+            "importance_pct": 46.6148
           },
           {
             "rank": 2,
             "feature": "Sample_Velocity_raw",
-            "importance_pct": 32.5092
+            "importance_pct": 34.2688
           },
           {
             "rank": 3,
             "feature": "HCP_Tier",
-            "importance_pct": 8.5872
+            "importance_pct": 7.8459
           },
           {
             "rank": 4,
             "feature": "Log_Baseline_Fills_raw",
-            "importance_pct": 6.3921
+            "importance_pct": 6.5064
           },
           {
             "rank": 5,
             "feature": "Compliance_Pct_raw",
-            "importance_pct": 4.5875
+            "importance_pct": 4.7641
           }
         ],
         "shap_method": "SHAP_TreeExplainer",
         "shap_importance_pct": {
-          "Compliance_Pct_raw": 6.8071,
-          "Monthly_Call_Frequency_raw": 36.9142,
-          "Sample_Velocity_raw": 38.9375,
-          "Log_Baseline_Fills_raw": 16.1966,
-          "HCP_Tier": 1.1447
+          "Compliance_Pct_raw": 6.9611,
+          "Monthly_Call_Frequency_raw": 37.4192,
+          "Sample_Velocity_raw": 38.4359,
+          "Log_Baseline_Fills_raw": 16.065,
+          "HCP_Tier": 1.1188
         },
         "shap_importance_ranked": [
           {
             "rank": 1,
             "feature": "Sample_Velocity_raw",
-            "shap_importance_pct": 38.9375
+            "shap_importance_pct": 38.4359
           },
           {
             "rank": 2,
             "feature": "Monthly_Call_Frequency_raw",
-            "shap_importance_pct": 36.9142
+            "shap_importance_pct": 37.4192
           },
           {
             "rank": 3,
             "feature": "Log_Baseline_Fills_raw",
-            "shap_importance_pct": 16.1966
+            "shap_importance_pct": 16.065
           },
           {
             "rank": 4,
             "feature": "Compliance_Pct_raw",
-            "shap_importance_pct": 6.8071
+            "shap_importance_pct": 6.9611
           },
           {
             "rank": 5,
             "feature": "HCP_Tier",
-            "shap_importance_pct": 1.1447
+            "shap_importance_pct": 1.1188
           }
         ]
       },
-      "fit_time_sec": 3.1372
+      "fit_time_sec": 2.4204
     }
   ],
   "tournament_table": [
@@ -462,7 +462,7 @@
       "bootstrap_ci_upper": 0.669064,
       "overfitting_gap": 0.203199,
       "overfitting_status": "Moderate overfit",
-      "fit_time_sec": 4.389
+      "fit_time_sec": 3.0779
     },
     {
       "rank": 2,
@@ -479,7 +479,7 @@
       "bootstrap_ci_upper": 0.625853,
       "overfitting_gap": 0.0873,
       "overfitting_status": "Healthy generalisation",
-      "fit_time_sec": 2.8923
+      "fit_time_sec": 2.2178
     },
     {
       "rank": 3,
@@ -496,24 +496,24 @@
       "bootstrap_ci_upper": 0.625822,
       "overfitting_gap": 0.087731,
       "overfitting_status": "Healthy generalisation",
-      "fit_time_sec": 3.6021
+      "fit_time_sec": 2.8322
     },
     {
       "rank": 4,
       "model_label": "XGBoost Regressor",
       "model_family": "Gradient Boosting",
-      "in_sample_train_r2": 0.952075,
-      "cv_mean_r2": 0.471189,
-      "cv_std_r2": 0.062308,
-      "validation_r2": 0.533029,
-      "test_r2": 0.458253,
-      "test_mae": 0.914111,
-      "test_rmse": 1.132039,
-      "bootstrap_ci_lower": 0.287346,
-      "bootstrap_ci_upper": 0.582515,
-      "overfitting_gap": 0.493822,
+      "in_sample_train_r2": 0.952676,
+      "cv_mean_r2": 0.476184,
+      "cv_std_r2": 0.06809,
+      "validation_r2": 0.533941,
+      "test_r2": 0.450113,
+      "test_mae": 0.895208,
+      "test_rmse": 1.140512,
+      "bootstrap_ci_lower": 0.282875,
+      "bootstrap_ci_upper": 0.580291,
+      "overfitting_gap": 0.502563,
       "overfitting_status": "Severe overfit",
-      "fit_time_sec": 3.1372
+      "fit_time_sec": 2.4204
     }
   ],
   "best_model_summary": {

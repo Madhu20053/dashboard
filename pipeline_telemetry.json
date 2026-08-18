@@ -5,7 +5,7 @@
   "suppressed_rows": 87,
   "dropped_rows": 87,
   "nulls_imputed": 0,
-  "execution_time_sec": 0.164345,
+  "execution_time_sec": 0.071338,
   "scale_cols": [
     "Compliance_Pct",
     "Monthly_Call_Frequency",

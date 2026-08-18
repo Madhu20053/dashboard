@@ -137,6 +137,45 @@
               "overfitting_status": { "type": "string" }
             }
           }
+        },
+        "benchmarks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["model_label", "model_key", "model_family", "feature_importance"],
+            "properties": {
+              "model_label": { "type": "string" },
+              "model_key": { "type": "string" },
+              "model_family": { "type": "string" },
+              "feature_importance": {
+                "type": "object",
+                "properties": {
+                  "global_importance_ranked": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["feature", "importance_pct"],
+                      "properties": {
+                        "feature": { "type": "string" },
+                        "importance_pct": { "type": "number" }
+                      }
+                    }
+                  },
+                  "shap_importance_ranked": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["feature", "shap_importance_pct"],
+                      "properties": {
+                        "feature": { "type": "string" },
+                        "shap_importance_pct": { "type": "number" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },

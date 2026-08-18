@@ -274,7 +274,7 @@ def main() -> None:
     realloc    = compute_call_reallocation(df_quad)
     output = {
         'metadata': {
-            'source_file':            str(INPUT_PATH),
+            'source_file':            INPUT_PATH.name,
             'total_hcp_records':      int(len(df)),
             'total_sales_reps':       int(df['Sales_Rep'].nunique()),
             'total_territories':      int(df['Territory'].nunique()),

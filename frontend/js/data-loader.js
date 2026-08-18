@@ -191,6 +191,9 @@ export async function loadAllData(renderSkeletonsCb, renderErrorStateCb) {
       HCP_Tier: h.hcp_tier ?? h.HCP_Tier,
       Compliance_Pct_raw: h.compliance_pct ?? h.Compliance_Pct_raw ?? 0,
       Rx_Lift_Pct: h.rx_lift_pct ?? h.Rx_Lift_Pct ?? 0,
+      Target_Calls: h.target_calls ?? h.Target_Calls ?? 6,
+      Actual_Calls: h.actual_calls ?? h.Actual_Calls ?? 0,
+      Samples_Dropped: h.samples_dropped ?? h.Samples_Dropped ?? 0,
       _quadrant: normQuadrant(
         h.quadrant ?? classifyQuadrant(h.compliance_pct ?? 0, h.rx_lift_pct ?? 0, State.medianLift)
       ),

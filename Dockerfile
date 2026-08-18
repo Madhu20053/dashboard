@@ -22,16 +22,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY data/ data/
 COPY schema/ schema/
 COPY src/ src/
-COPY generate_dataset.py .
-COPY data_preprocessing.py .
-COPY analytics_engine.py .
-COPY ml_models_suite.py .
 
 # Run full backend data pipeline
-RUN python generate_dataset.py && \
-    python data_preprocessing.py && \
-    python analytics_engine.py && \
-    python ml_models_suite.py && \
+RUN python src/pipeline/generate_dataset.py && \
+    python src/pipeline/data_preprocessing.py && \
+    python src/analytics/analytics_engine.py && \
+    python src/models/ml_models_suite.py && \
     python src/export/build_dashboard_data.py
 
 # ── STAGE 2: PRODUCTION SERVING ───────────────────────────────────────
@@ -40,10 +36,10 @@ FROM nginx:1.25-alpine AS final
 # Copy static frontend assets and exported JSON dataset payloads
 COPY --from=builder /app/dashboard/data /usr/share/nginx/html/dashboard/data
 COPY --from=builder /app/schema /usr/share/nginx/html/schema
-COPY index.html /usr/share/nginx/html/
-COPY styles.css /usr/share/nginx/html/
-COPY app.js /usr/share/nginx/html/
-COPY js/ /usr/share/nginx/html/js/
+COPY frontend/index.html /usr/share/nginx/html/
+COPY frontend/styles.css /usr/share/nginx/html/
+COPY frontend/app.js /usr/share/nginx/html/
+COPY frontend/js/ /usr/share/nginx/html/js/
 
 # Copy custom Nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf

@@ -217,10 +217,10 @@ npx playwright test
 ### Running Locally
 ```bash
 # 1. Regenerate data contract payload
-py generate_dataset.py
-py data_preprocessing.py
-py analytics_engine.py
-py ml_models_suite.py
+py src/pipeline/generate_dataset.py
+py src/pipeline/data_preprocessing.py
+py src/analytics/analytics_engine.py
+py src/models/ml_models_suite.py
 py src/export/build_dashboard_data.py
 
 # 2. Start local web server
